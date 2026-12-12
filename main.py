@@ -40,6 +40,11 @@ def validate(line: str) -> list[str]:
             bad.append(f"the sentence must mention {needle}")
     if "better" not in low:
         bad.append("the sentence must say who ships better")
+    if "\t" in line:
+        bad.append("must not contain tabs")
+    words = low.split()
+    if any(a == b for a, b in zip(words, words[1:])):
+        bad.append("must not repeat a word back to back")
     return bad
 
 
